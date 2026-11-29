@@ -1,0 +1,373 @@
+{
+  "title": "Latihan Bahasa Indonesia",
+  "student": "Icca",
+  "subtitle": "Semangat belajar, Icca! Kamu pasti bisa! 💪✨",
+  "footer": "Kelas 3 SD · SAS Semester I · Dibuat dengan 💖 oleh Mommy",
+  "whatsapp": "6289657721121",
+  "sets": [
+    {
+      "name": "Set 1",
+      "mc": [
+        {
+          "question": "Benda yang berbentuk bulat adalah ....",
+          "options": [
+            "Buku",
+            "Bola",
+            "Pensil",
+            "Penggaris"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Benda yang berbentuk kotak adalah ....",
+          "options": [
+            "Bola",
+            "Kelereng",
+            "Kotak tisu",
+            "Jeruk"
+          ],
+          "answer": "C"
+        },
+        {
+          "question": "Kelompok benda yang semuanya berbentuk bulat adalah ....",
+          "options": [
+            "Bola, roda, kelereng",
+            "Buku, pensil, penghapus",
+            "Meja, kursi, lemari",
+            "Topi, sepatu, tas"
+          ],
+          "answer": "A"
+        },
+        {
+          "question": "Pendapat adalah ....",
+          "options": [
+            "Cerita yang panjang",
+            "Pikiran atau anggapan seseorang tentang sesuatu",
+            "Gambar yang indah",
+            "Nama sebuah benda"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Manakah kalimat yang merupakan pendapat?",
+          "options": [
+            "Matahari terbit di timur.",
+            "Menurutku, belajar kelompok itu menyenangkan.",
+            "Ibu pergi ke pasar setiap pagi.",
+            "Air berwarna bening."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Temanmu berkata: \"Menurutku, kita harus membuang sampah pada tempatnya.\" Kamu setuju. Tanggapan yang tepat adalah ....",
+          "options": [
+            "Aku setuju, karena sampah yang dibuang sembarangan bisa mengotori lingkungan.",
+            "Aku tidak mau tahu.",
+            "Sampah itu bau.",
+            "Aku mau makan."
+          ],
+          "answer": "A"
+        },
+        {
+          "question": "Ide pokok sebuah paragraf adalah ....",
+          "options": [
+            "Kalimat paling pendek",
+            "Kalimat utama yang menjadi inti paragraf",
+            "Kalimat terakhir saja",
+            "Kalimat tanya"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Ide pokok bacaan di atas adalah ....",
+          "passage": "<b>📖 Bacaan untuk nomor 8 sampai 10:</b><br>Rina senang membantu ibu di rumah. Setiap pagi ia menyapu halaman. Ia juga membantu mencuci piring. Rina adalah anak yang rajin.",
+          "passage_count": 3,
+          "options": [
+            "Rina pergi ke sekolah.",
+            "Rina anak yang rajin.",
+            "Ibu Rina pergi ke pasar.",
+            "Rina suka makan."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Kalimat \"Ia juga membantu mencuci piring\" berfungsi sebagai ....",
+          "options": [
+            "Ide pokok",
+            "Ide pendukung",
+            "Kesimpulan",
+            "Judul"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Kesimpulan yang tepat dari bacaan di atas adalah ....",
+          "options": [
+            "Rina sering bermain di luar.",
+            "Rina adalah anak yang rajin membantu di rumah.",
+            "Ibu Rina sedang sakit.",
+            "Rina tidak suka sekolah."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Bagian awal cerita berisi ....",
+          "options": [
+            "Akhir cerita",
+            "Pengenalan tokoh dan tempat",
+            "Puncak masalah",
+            "Ucapan penutup"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Bagian tengah cerita berisi ....",
+          "options": [
+            "Pengenalan tokoh",
+            "Masalah yang dihadapi tokoh dan cara mengatasinya",
+            "Ucapan terima kasih",
+            "Nama penulis"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Urutan kejadian yang benar dari awal sampai akhir adalah ....",
+          "sub": "(1) Ali pulang sekolah. (2) Ali makan siang. (3) Ali pergi ke sekolah.",
+          "options": [
+            "1-2-3",
+            "3-1-2",
+            "2-3-1",
+            "3-2-1"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Dodi ingin ikut lomba lari, tetapi sepatunya rusak. Masalah yang dihadapi Dodi adalah ....",
+          "options": [
+            "Dodi tidak punya sepatu yang layak untuk lomba lari.",
+            "Dodi tidak bisa berlari.",
+            "Dodi sakit gigi.",
+            "Dodi tidak suka olahraga."
+          ],
+          "answer": "A"
+        },
+        {
+          "question": "Gambar yang sesuai dengan tema \"menjaga kebersihan lingkungan\" adalah gambar ....",
+          "options": [
+            "Anak membuang sampah sembarangan.",
+            "Anak menyapu halaman sekolah.",
+            "Anak merusak taman.",
+            "Anak melempar batu ke sungai."
+          ],
+          "answer": "B"
+        }
+      ],
+      "essay": [
+        {
+          "question": "Tuliskan tiga benda di sekitar rumahmu yang berbentuk bulat.",
+          "key": "Contoh: bola, kelereng, jeruk, roda sepeda (benda bulat apa saja yang benar)."
+        },
+        {
+          "question": "Baca paragraf berikut, lalu tuliskan ide pokoknya.",
+          "passage": "Sungai di desa kami sangat bersih. Warga selalu menjaga kebersihan sungai. Mereka tidak membuang sampah ke sungai.",
+          "key": "Ide pokok: Warga desa menjaga kebersihan sungai."
+        },
+        {
+          "question": "Tuliskan pendapatmu tentang \"belajar setiap hari\", lalu berikan satu alasan untuk mendukung pendapatmu.",
+          "key": "Jawaban bebas, contoh: \"Menurutku, belajar setiap hari itu penting, karena nilai kita bisa bagus.\""
+        },
+        {
+          "question": "Buatlah cerita sederhana (3–5 kalimat) tentang seorang anak yang kehilangan bukunya. Tulis bagian awal, tengah, dan akhir ceritamu.",
+          "key": "Jawaban bebas. Pastikan ada awal (anak kehilangan buku), tengah (anak mencari buku), dan akhir (buku ditemukan)."
+        },
+        {
+          "question": "Baca paragraf berikut, lalu tuliskan satu kesimpulan bacaan.",
+          "passage": "Kucing itu suka makan ikan. Kucing juga suka tidur di tempat yang hangat. Kucing sering bermain dengan bola benang.",
+          "key": "Contoh: Kucing adalah hewan yang suka makan ikan, tidur di tempat hangat, dan bermain."
+        }
+      ]
+    },
+    {
+      "name": "Set 2",
+      "mc": [
+        {
+          "question": "Manakah yang BUKAN benda berbentuk bulat?",
+          "options": [
+            "Bola",
+            "Kelereng",
+            "Roda",
+            "Buku"
+          ],
+          "answer": "D"
+        },
+        {
+          "question": "Kelompok benda yang semuanya berbentuk kotak adalah ....",
+          "options": [
+            "Bola, jeruk, kelereng",
+            "Dadu, kotak pensil, kardus",
+            "Roda, piring, koin",
+            "Bulan, telur, kelereng"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Pernyataan yang menunjukkan pendapat adalah ....",
+          "options": [
+            "Hari ini hujan turun.",
+            "Menurutku, buah mangga paling enak.",
+            "Air laut rasanya asin.",
+            "Ayah bekerja di kantor."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Kalimat yang termasuk pendapat adalah ....",
+          "options": [
+            "Bumi berbentuk bulat.",
+            "Aku rasa film kartun itu lucu.",
+            "Ibu memasak nasi.",
+            "Burung terbang di langit."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Temanmu berkata: \"Menurutku, bermain layangan di lapangan itu seru.\" Tanggapan yang sopan adalah ....",
+          "options": [
+            "Pendapatmu aneh!",
+            "Menurutku tidak juga, karena lapangan bisa jadi ramai dan berbahaya.",
+            "Kamu bodoh.",
+            "(Diam saja tanpa menjawab.)"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Ide pokok paragraf di atas adalah ....",
+          "passage": "<b>📖 Bacaan untuk nomor 6, 7, dan 8:</b><br>Membaca buku itu banyak manfaatnya. Dengan membaca, kita bertambah pengetahuan. Kita juga bisa belajar kosakata baru. Karena itu, mari gemar membaca.",
+          "passage_count": 3,
+          "options": [
+            "Kita harus pergi ke perpustakaan.",
+            "Membaca buku itu banyak manfaatnya.",
+            "Kosakata baru itu sulit.",
+            "Buku itu mahal."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Kalimat \"Dengan membaca, kita bertambah pengetahuan\" termasuk ....",
+          "options": [
+            "Ide pokok",
+            "Ide pendukung",
+            "Kesimpulan",
+            "Judul"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Kesimpulan yang tepat dari paragraf di atas adalah ....",
+          "options": [
+            "Membaca tidak penting.",
+            "Gemar membaca memberi banyak manfaat.",
+            "Buku itu mahal.",
+            "Kita tidak perlu belajar."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Bagian akhir cerita berisi ....",
+          "options": [
+            "Kejadian pertama",
+            "Penyelesaian masalah atau kesimpulan cerita",
+            "Nama tokoh",
+            "Keterangan tempat"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Urutan kejadian yang benar adalah ....",
+          "sub": "(a) Tono membayar di kasir. (b) Tono memilih kue. (c) Tono masuk ke toko.",
+          "options": [
+            "a-b-c",
+            "c-b-a",
+            "b-a-c",
+            "c-a-b"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Rani ingin membuat kue untuk ulang tahun ibunya, tetapi telur di rumah habis. Masalah yang dihadapi Rani adalah ....",
+          "options": [
+            "Rani tidak suka kue.",
+            "Telur di rumah habis.",
+            "Ibu Rani sedang sakit.",
+            "Rani lupa hari ulang tahun ibunya."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Pesan dari gambar anak yang menolong temannya yang terjatuh adalah ....",
+          "options": [
+            "Kita harus saling membantu.",
+            "Kita harus marah.",
+            "Kita harus berlari.",
+            "Kita harus diam saja."
+          ],
+          "answer": "A"
+        },
+        {
+          "question": "Untuk menggambarkan suasana malam hari yang gelap, warna yang paling tepat adalah ....",
+          "options": [
+            "Kuning cerah",
+            "Biru tua atau hitam",
+            "Merah muda",
+            "Hijau muda"
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Saat maju ke depan kelas untuk menyampaikan gagasan, sebaiknya ....",
+          "options": [
+            "Menunduk dan berbicara pelan.",
+            "Menatap teman dan berbicara dengan suara jelas.",
+            "Membelakangi teman.",
+            "Tidak berbicara sama sekali."
+          ],
+          "answer": "B"
+        },
+        {
+          "question": "Benda yang dikelompokkan berdasarkan fungsinya sebagai alat tulis adalah ....",
+          "options": [
+            "Pensil, penghapus, buku",
+            "Pensil, pulpen, spidol",
+            "Sapu, pel, ember",
+            "Piring, gelas, sendok"
+          ],
+          "answer": "B"
+        }
+      ],
+      "essay": [
+        {
+          "question": "Tuliskan dua benda yang berbentuk kotak dan dua benda yang berbentuk bulat di sekitarmu.",
+          "key": "Contoh kotak: kotak tisu, dadu, kardus. Contoh bulat: bola, kelereng, jeruk."
+        },
+        {
+          "question": "Tuliskan satu pendapatmu tentang \"menjaga kebersihan kelas\", lalu berikan satu alasannya.",
+          "key": "Jawaban bebas, contoh: \"Menurutku, kelas harus selalu bersih, karena kita jadi nyaman belajar.\""
+        },
+        {
+          "question": "Baca paragraf berikut, lalu tuliskan ide pokok dan satu ide pendukungnya.",
+          "passage": "Hewan peliharaan butuh perawatan. Kita harus memberi makan dan minum. Kita juga harus membersihkan kandangnya. Hewan peliharaan akan sehat jika dirawat dengan baik.",
+          "key": "Ide pokok: Hewan peliharaan butuh perawatan. Ide pendukung contoh: \"Kita harus memberi makan dan minum.\""
+        },
+        {
+          "question": "Buatlah cerita sederhana (3–5 kalimat) tentang seekor kelinci yang tersesat. Tulis bagian awal, tengah, dan akhir ceritamu.",
+          "key": "Jawaban bebas. Pastikan ada awal (kelinci tersesat), tengah (kelinci mencari jalan pulang), dan akhir (kelinci kembali ke rumah)."
+        },
+        {
+          "question": "Urutkan kalimat-kalimat berikut dari kejadian pertama sampai terakhir, lalu tuliskan satu kesimpulan dari urutan tersebut.",
+          "passage": "• Dimas berangkat ke sekolah.<br>• Dimas bangun pagi.<br>• Dimas sarapan lalu mencuci tangan.",
+          "key": "Urutan: Dimas bangun pagi → Dimas sarapan lalu mencuci tangan → Dimas berangkat ke sekolah. Contoh kesimpulan: Dimas adalah anak yang disiplin di pagi hari."
+        }
+      ]
+    }
+  ]
+}

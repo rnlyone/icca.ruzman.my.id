@@ -1,0 +1,24 @@
+# icca.ruzman.my.id — Latihan Soal
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Link pendek: /s/nama-set  ->  index.html?s=nama-set
+  RewriteRule ^s/([a-z0-9-]+)/?$ index.html?s=$1 [L,QSA]
+  # Folder data/ privat (config, password, draft)
+  RewriteRule ^data(/|$) - [F,L]
+</IfModule>
+
+# File soal selalu diambil versi terbaru
+<FilesMatch "\.json$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+# Upload JSON hingga 2 MB
+<IfModule mod_php.c>
+  php_value upload_max_filesize 2M
+  php_value post_max_size 4M
+</IfModule>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff7eb6;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --yellow: #fde047;
+    --green: #22c55e;
+    --green-bg: #dcfce7;
+    --red: #ef4444;
+    --red-bg: #fee2e2;
+    --text: #3b2f5c;
+    --card: #ffffff;
+    --wa: #25d366;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif;
+    font-size: 19px;
+    color: var(--text);
+    background: #fff7fb;
+    background-image:
+      radial-gradient(circle at 10% 10%, #ffe4f1 0 60px, transparent 61px),
+      radial-gradient(circle at 90% 20%, #e0f2fe 0 80px, transparent 81px),
+      radial-gradient(circle at 15% 80%, #fef9c3 0 70px, transparent 71px),
+      radial-gradient(circle at 85% 85%, #ede9fe 0 90px, transparent 91px);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+
+  /* Header */
+  header {
+    text-align: center;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-radius: 28px;
+    padding: 22px 16px;
+    box-shadow: 0 8px 0 #c084fc;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  header p { margin: 6px 0 0; font-size: 1.05rem; }
+  .bounce { display: inline-block; animation: bounce 1.6s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* Set tabs */
+  .tabs { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab {
+    font-family: inherit; font-size: 1.1rem; font-weight: 700;
+    border: 3px solid var(--purple); background: white; color: var(--purple);
+    padding: 10px 26px; border-radius: 999px; cursor: pointer;
+    transition: transform .15s;
+  }
+  .tab:hover { transform: scale(1.06); }
+  .tab.active { background: var(--purple); color: white; box-shadow: 0 5px 0 #7c3aed; }
+
+  /* ===== Peta Soal (legend) ===== */
+  .legend {
+    background: var(--card); border-radius: 22px; padding: 14px 16px 16px;
+    margin-bottom: 18px; box-shadow: 0 5px 0 #e9d5ff; border: 3px solid #ede9fe;
+  }
+  .legend-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .legend-head b.title { font-size: 1.2rem; }
+  .bar { height: 12px; background: #f3e8ff; border-radius: 999px; overflow: hidden; margin: 8px 0 10px; }
+  .bar div { height: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 999px; transition: width .3s; }
+  .grid-label { font-weight: 800; font-size: .95rem; margin: 6px 0 6px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cell {
+    position: relative; width: 44px; height: 44px; border-radius: 50%;
+    font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+    border: 3px solid; transition: transform .15s;
+  }
+  .cell:hover { transform: scale(1.1); }
+  .cell.empty { background: white; border-color: #d4d4d8; border-style: dashed; color: #a1a1aa; }
+  .cell.ans { background: var(--purple); border-color: var(--purple); color: white; }
+  .cell.ok { background: var(--green); border-color: var(--green); color: white; }
+  .cell.bad { background: var(--red); border-color: var(--red); color: white; }
+  .cell.ess { background: var(--blue); border-color: var(--blue); color: white; }
+  .cell.cur { outline: 4px solid var(--pink); outline-offset: 2px; transform: scale(1.08); }
+  .flagdot { position: absolute; top: -9px; right: -8px; font-size: .8rem; }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; margin-top: 12px; }
+  .keys span { display: inline-flex; align-items: center; gap: 5px; }
+  .keys i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid; }
+  .keys i.empty { background: white; border-color: #d4d4d8; border-style: dashed; }
+  .keys i.ans { background: var(--purple); border-color: var(--purple); }
+  .keys i.cur { background: white; border-color: var(--pink); border-width: 3px; }
+  .keys i.ok { background: var(--green); border-color: var(--green); }
+  .keys i.bad { background: var(--red); border-color: var(--red); }
+  .keys i.ess { background: var(--blue); border-color: var(--blue); }
+  .legend .btn { margin: 14px auto 0; }
+
+  .passage {
+    background: #fffbeb; border: 3px dashed #f59e0b; border-radius: 20px;
+    padding: 14px 18px; margin: 12px 0 16px;
+  }
+  .passage b { color: #b45309; }
+
+  .card {
+    background: var(--card); border-radius: 22px; padding: 16px 18px;
+    margin-bottom: 16px; box-shadow: 0 5px 0 #f3d1e6;
+  }
+  .qcard { min-height: 260px; }
+  .pop { animation: slideIn .3s ease-out; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .kind { font-weight: 800; padding: 2px 14px; border-radius: 999px; font-size: .95rem; }
+  .kind.k-mc { background: var(--yellow); }
+  .kind.k-es { background: #bae6fd; }
+  .count { font-weight: 700; opacity: .7; font-size: .95rem; }
+  .qnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--blue); color: white; font-weight: 800; margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .qtext { display: flex; align-items: flex-start; gap: 4px; font-weight: 700; margin-bottom: 10px; }
+  .qtext div { padding-top: 3px; }
+  .sub { font-weight: 500; display: block; margin-top: 4px; }
+  .tiny { font-size: .9rem; opacity: .75; margin: 8px 0 0; text-align: center; }
+
+  /* Options */
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; margin: 8px 0; border-radius: 14px;
+    border: 2px solid #e9d5ff; cursor: pointer; transition: background .15s, transform .15s;
+  }
+  .opt:hover { background: #faf5ff; }
+  .opt input { width: 22px; height: 22px; accent-color: var(--purple); cursor: pointer; flex-shrink: 0; }
+  .opt .letter { font-weight: 800; color: var(--purple); }
+  .opt.picked { background: #f3e8ff; border-color: var(--purple); animation: picked .35s; }
+  @keyframes picked { 50% { transform: scale(1.03); } }
+  .opt.correct { background: var(--green-bg); border-color: var(--green); }
+  .opt.wrong { background: var(--red-bg); border-color: var(--red); }
+  .tags { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag {
+    font-size: .8rem; font-weight: 700; color: white;
+    padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag.mine { background: var(--purple); }
+  .tag.right { background: var(--green); }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { background: inherit; }
+  .locked .opt.correct:hover { background: var(--green-bg); }
+  .locked .opt.wrong:hover { background: var(--red-bg); }
+  .result { margin-top: 8px; font-weight: 800; }
+  .result.ok { color: var(--green); }
+  .result.no { color: var(--red); }
+
+  /* Flag */
+  .flagzone { margin-top: 14px; border-top: 2px dashed #f3e8ff; padding-top: 12px; }
+  .flagbtn {
+    font-family: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+    border: 2px dashed #fca5a5; background: white; color: #dc2626;
+    border-radius: 999px; padding: 6px 14px;
+  }
+  .flagbtn.on { background: var(--red-bg); border-style: solid; }
+  .flagnote {
+    width: 100%; margin-top: 8px; font-family: inherit; font-size: 1rem; color: var(--text);
+    border: 2px solid #fecaca; border-radius: 12px; padding: 8px 10px; background: #fffafa;
+  }
+  .flagnote:focus { outline: none; border-color: var(--red); }
+
+  /* Navigation */
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0 10px; }
+  .navbtn {
+    font-family: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+    padding: 11px 20px; border-radius: 999px;
+    border: 3px solid var(--purple); background: white; color: var(--purple);
+  }
+  .navbtn.go { background: var(--purple); color: white; box-shadow: 0 5px 0 #7c3aed; }
+  .navbtn.end { background: var(--pink); border-color: var(--pink); color: white; box-shadow: 0 5px 0 #db2777; }
+  .navbtn:active { transform: translateY(3px); }
+  .navbtn:disabled { opacity: .35; cursor: default; }
+
+  /* Buttons */
+  .btn {
+    font-family: inherit; font-size: 1.2rem; font-weight: 800;
+    border: none; color: white; padding: 14px 30px; border-radius: 999px;
+    cursor: pointer; transition: transform .1s;
+    display: block; margin: 20px auto;
+  }
+  .btn:active { transform: translateY(4px); }
+  .btn.pink { background: var(--pink); box-shadow: 0 6px 0 #db2777; }
+  .btn.blue { background: var(--blue); box-shadow: 0 6px 0 #2563eb; }
+  .btn.gray { background: #a1a1aa; box-shadow: 0 6px 0 #71717a; font-size: 1rem; padding: 10px 22px; }
+  .btn.small { font-size: 1rem; padding: 9px 22px; }
+  .btn.wa { background: var(--wa); box-shadow: 0 6px 0 #128c7e; }
+  .btn.white { background: white; color: var(--purple); border: 3px solid var(--purple); box-shadow: none; font-size: 1rem; padding: 9px 20px; }
+
+  .msg {
+    text-align: center; font-weight: 700; padding: 12px; border-radius: 16px; margin: 10px 0;
+  }
+  .msg.warn { background: #fef3c7; color: #92400e; }
+  .msg.ready { background: #dcfce7; color: #166534; font-size: 1.15rem; }
+  .msg .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .msg .row .btn { margin: 12px 0 4px; }
+
+  /* Score box */
+  .score {
+    text-align: center; background: linear-gradient(135deg, #fef9c3, #fce7f3);
+    border: 4px solid var(--yellow); border-radius: 26px; padding: 18px; margin: 0 0 18px;
+  }
+  .score .big { font-size: 3.2rem; font-weight: 800; color: var(--pink); line-height: 1; }
+  .score .stars { font-size: 2rem; }
+
+  /* Result page */
+  .rt { margin: 0 0 10px; }
+  .recap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rc {
+    font-family: inherit; font-weight: 800; font-size: .95rem; cursor: pointer;
+    border: none; border-radius: 12px; padding: 6px 10px; color: white;
+  }
+  .rc.ok { background: var(--green); }
+  .rc.bad { background: var(--red); }
+  .wronglist { margin: 12px 0 0; padding-left: 22px; }
+  .wronglist li { margin-bottom: 4px; }
+  .flaglist { margin: 0; padding-left: 22px; }
+  .flaglist li { margin-bottom: 8px; }
+  .flaglist .note { display: block; font-size: .95rem; opacity: .8; }
+  .wa-card { text-align: center; border: 3px solid var(--wa); }
+  .wa-card .btn { margin: 6px auto 8px; }
+  .sent { color: #128c7e; font-weight: 800; }
+
+  /* Essay */
+  textarea {
+    width: 100%; min-height: 120px; font-family: inherit; font-size: 1.05rem;
+    border: 3px solid #bae6fd; border-radius: 16px; padding: 10px 12px;
+    color: var(--text); resize: vertical; background: #f8fdff;
+  }
+  textarea:focus { outline: none; border-color: var(--blue); }
+  textarea[readonly] { background: #f4f4f5; }
+  .autosave { font-size: .85rem; opacity: .7; text-align: right; margin-top: 2px; min-height: 1.2em; }
+
+  /* Mommy corner */
+  .mommy {
+    background: #fdf2f8; border: 3px solid var(--pink); border-radius: 24px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
+  .mommy h3 { margin: 0 0 10px; color: #db2777; }
+  .mommy .item { background: white; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+  .mommy .ans { background: #f0f9ff; border-radius: 10px; padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; }
+  .mommy .key { background: #f0fdf4; border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+  .mommy .check { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .mommy .check button {
+    font-family: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+    border-radius: 999px; padding: 6px 14px; border: 2px solid; background: white;
+  }
+  .mommy .check .yes { border-color: var(--green); color: var(--green); }
+  .mommy .check .yes.on { background: var(--green); color: white; }
+  .mommy .check .no { border-color: var(--red); color: var(--red); }
+  .mommy .check .no.on { background: var(--red); color: white; }
+  .mommy-total { text-align: center; font-weight: 800; font-size: 1.2rem; color: #db2777; }
+
+  .hidden { display: none; }
+  footer { text-align: center; opacity: .6; font-size: .9rem; margin: 30px 0 10px; }
+
+  @media (max-width: 500px) {
+    body { font-size: 17px; }
+    header h1 { font-size: 1.6rem; }
+    .tag { font-size: .7rem; padding: 2px 7px; }
+    .cell { width: 40px; height: 40px; font-size: .95rem; }
+    .navbtn { font-size: .95rem; padding: 10px 14px; }
+  }
+
+  /* Halaman pilih latihan, loading, error */
+  .center { text-align: center; }
+  .bigicon { font-size: 3rem; }
+  .loading { text-align: center; padding: 60px 0; font-weight: 800; font-size: 1.2rem; }
+  .loading span { display: inline-block; animation: bounce 1s infinite; font-size: 2.4rem; }
+  a.btn { text-decoration: none; width: fit-content; }
+  a.pick { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; border: 3px solid transparent; transition: transform .15s, border-color .15s; }
+  a.pick:hover { transform: translateY(-2px); border-color: var(--purple); }
+  a.pick > div { flex: 1; }
+  .pt { font-size: 1.2rem; display: block; }
+  .pm { font-size: .9rem; opacity: .75; }
+  a.pick .go { background: var(--purple); color: white; font-weight: 800; padding: 8px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 0 #7c3aed; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="loading"><span>📚</span><br>Sebentar ya, soalnya sedang disiapkan...</div>
+</div>
+<script>
+// =====================================================================
+//  Pemain Latihan Soal — membaca set soal dari sets/<slug>.json
+//  URL:  https://icca.ruzman.my.id/?s=<slug>   (atau /s/<slug>)
+// =====================================================================
+const DEFAULT_WA = "6289657721121";          // +62 896-5772-1121 (dipakai kalau JSON tidak punya "whatsapp")
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const AUTO_NEXT_MS = 600;                    // jeda sebelum pindah otomatis setelah memilih jawaban
+
+// Folder tempat index.html berada (berfungsi juga untuk URL /s/<slug>)
+const BASE = location.pathname.replace(/\/s\/[^/]*\/?$/, "/").replace(/[^/]*$/, "");
+
+// ===== Utilitas =====
+function saveLocal(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+function loadLocal(key) { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } }
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+// Teks dari JSON: semua HTML dimatikan, kecuali tag sederhana <b> <i> <u> <strong> <em> <br>
+function safe(s) {
+  return escapeHtml(s).replace(/&lt;(\/?)(b|i|u|strong|em)&gt;/gi, "<$1$2>").replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+}
+function stripHtml(s) {
+  return String(s == null ? "" : s).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+function shorten(s, max) { s = stripHtml(s); return s.length > max ? s.slice(0, max - 1) + "…" : s; }
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function waLabel(num) {
+  const d = String(num).replace(/\D/g, "");
+  return d.startsWith("62") ? "+62 " + d.slice(2).replace(/(\d{3})(\d{4})(\d+)/, "$1-$2-$3") : "+" + d;
+}
+
+// ===== Membaca & merapikan JSON (menerima beberapa nama field) =====
+function letterToIndex(a, count) {
+  if (typeof a === "number") return a;
+  const s = String(a == null ? "" : a).trim().toUpperCase();
+  if (/^[A-F]$/.test(s)) return s.charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return Number(s);
+  return -1;
+}
+function normalizeQuiz(raw) {
+  if (!raw || typeof raw !== "object") throw new Error("Isi file bukan JSON objek.");
+  const sets = Array.isArray(raw.sets) ? raw.sets : (raw.mc || raw.essay ? [raw] : []);
+  if (!sets.length) throw new Error("Tidak ada set soal di dalam file.");
+  return {
+    title: raw.title || "Latihan Soal",
+    subtitle: raw.subtitle || "",
+    student: raw.student || "Icca",
+    footer: raw.footer || "",
+    whatsapp: String(raw.whatsapp || raw.wa || DEFAULT_WA).replace(/\D/g, ""),
+    sets: sets.map((s, si) => ({
+      name: s.name || `Set ${si + 1}`,
+      mc: (s.mc || s.pilihan_ganda || []).map(m => {
+        const o = m.options || m.o || m.pilihan || [];
+        const passage = m.passage || m.before || m.bacaan || "";
+        return {
+          q: m.question || m.q || m.soal || "",
+          sub: m.sub || m.note || "",
+          o,
+          ans: letterToIndex(m.answer !== undefined ? m.answer : (m.ans !== undefined ? m.ans : m.jawaban), o.length),
+          before: passage,
+          span: passage ? Number(m.passage_count || m.span || 1) : 0
+        };
+      }),
+      essay: (s.essay || s.uraian || []).map(e => ({
+        q: e.question || e.q || e.soal || "",
+        text: e.passage || e.text || e.bacaan || "",
+        key: e.key || e.answer_key || e.kunci || ""
+      }))
+    })).filter(s => s.mc.length + s.essay.length > 0)
+  };
+}
+
+// ===== State =====
+let QUIZ = null, SLUG = "", NAME = "Icca", STORE = "";
+const state = {}, timers = {};
+const SET = n => QUIZ.sets[n];
+const mcLen = n => SET(n).mc.length;
+const total = n => SET(n).mc.length + SET(n).essay.length;
+const isMC = (n, k) => k < mcLen(n);
+
+function freshState(n) {
+  return { idx: 0, screen: "q", done: false, mc: SET(n).mc.map(() => null), essay: SET(n).essay.map(() => ""), flags: {}, marks: {} };
+}
+function loadState(n) {
+  const raw = loadLocal(`${STORE}:set${n}`);
+  if (raw) {
+    try {
+      const s = JSON.parse(raw);
+      if (s && Array.isArray(s.mc) && s.mc.length === mcLen(n) && Array.isArray(s.essay) && s.essay.length === SET(n).essay.length) {
+        s.flags = s.flags || {}; s.marks = s.marks || {};
+        return s;
+      }
+    } catch (e) {}
+  }
+  return freshState(n);
+}
+function saveState(n) { saveLocal(`${STORE}:set${n}`, JSON.stringify(state[n])); }
+
+function isAnswered(n, k) {
+  const st = state[n];
+  return isMC(n, k) ? st.mc[k] !== null : st.essay[k - mcLen(n)].trim() !== "";
+}
+function unansweredList(n) { const out = []; for (let k = 0; k < total(n); k++) if (!isAnswered(n, k)) out.push(k); return out; }
+function isFlagged(n, k) { return Object.prototype.hasOwnProperty.call(state[n].flags, k); }
+function passageFor(n, i) {
+  const mc = SET(n).mc;
+  for (let j = i; j >= 0; j--) if (mc[j].before) return i < j + (mc[j].span || 1) ? mc[j].before : null;
+  return null;
+}
+function mcScore(n) {
+  const set = SET(n), st = state[n];
+  const correct = set.mc.filter((it, i) => st.mc[i] === it.ans).length;
+  return { correct, nilai: set.mc.length ? Math.round(correct / set.mc.length * 100) : 0 };
+}
+
+// ===== Tampilan utama =====
+function renderSet(n) {
+  document.getElementById("set" + n).innerHTML = `<div id="legend${n}"></div><div id="view${n}"></div>`;
+  renderLegend(n);
+  renderView(n);
+}
+
+function renderLegend(n) {
+  const st = state[n], set = SET(n), T = total(n);
+  const answered = T - unansweredList(n).length;
+  const cells = (from, to) => {
+    let h = "";
+    for (let k = from; k < to; k++) {
+      const cls = ["cell"];
+      if (st.done) {
+        if (isMC(n, k)) cls.push(st.mc[k] === set.mc[k].ans ? "ok" : "bad");
+        else cls.push(isAnswered(n, k) ? "ess" : "empty");
+      } else cls.push(isAnswered(n, k) ? "ans" : "empty");
+      if (st.screen === "q" && st.idx === k) cls.push("cur");
+      h += `<button class="${cls.join(" ")}" data-k="${k}" aria-label="Soal ${k + 1}">${k + 1}${isFlagged(n, k) ? '<span class="flagdot">🚩</span>' : ""}</button>`;
+    }
+    return h;
+  };
+  const keys = st.done
+    ? `<span><i class="ok"></i>Benar</span><span><i class="bad"></i>Salah</span><span><i class="ess"></i>Essay terisi</span><span><i class="empty"></i>Kosong</span><span>🚩 Ditandai</span>`
+    : `<span><i class="empty"></i>Belum dijawab</span><span><i class="ans"></i>Sudah dijawab</span><span><i class="cur"></i>Sedang dibuka</span><span>🚩 Ditandai</span>`;
+
+  document.getElementById("legend" + n).innerHTML = `
+    <div class="legend">
+      <div class="legend-head">
+        <b class="title">🗺️ Peta Soal</b>
+        <span>${st.done ? "Sudah selesai ✅" : `Sudah dijawab <b>${answered}</b> dari ${T}`}</span>
+      </div>
+      <div class="bar"><div style="width:${answered / T * 100}%"></div></div>
+      ${mcLen(n) ? `<div class="grid-label">🎯 Pilihan Ganda</div><div class="grid">${cells(0, mcLen(n))}</div>` : ""}
+      ${set.essay.length ? `<div class="grid-label" style="margin-top:10px">✏️ Essay</div><div class="grid">${cells(mcLen(n), T)}</div>` : ""}
+      <div class="keys">${keys}</div>
+      ${st.done
+        ? (st.screen === "result" ? "" : `<button class="btn small blue" data-act="result">📊 Lihat Hasil</button>`)
+        : `<button class="btn small pink" data-act="finish">🏁 Selesai</button>`}
+    </div>`;
+}
+
+function renderView(n) { if (state[n].screen === "result") renderResult(n); else renderQuestion(n); }
+
+function renderQuestion(n) {
+  const st = state[n], set = SET(n), T = total(n), k = st.idx;
+  const mc = isMC(n, k);
+  const item = mc ? set.mc[k] : set.essay[k - mcLen(n)];
+  const passage = mc ? passageFor(n, k) : (item.text || null);
+
+  let h = `<div class="card qcard pop ${st.done ? "locked" : ""}">
+    <div class="qhead">
+      <span class="kind ${mc ? "k-mc" : "k-es"}">${mc ? "🎯 Pilihan Ganda" : "✏️ Essay"}</span>
+      <span class="count">Soal ${k + 1} dari ${T}</span>
+    </div>
+    ${passage ? `<div class="passage">${safe(passage)}</div>` : ""}
+    <div class="qtext"><span class="qnum">${k + 1}</span><div>${safe(item.q)}${item.sub ? `<span class="sub">${safe(item.sub)}</span>` : ""}</div></div>`;
+
+  if (mc) {
+    item.o.forEach((opt, j) => {
+      const picked = st.mc[k] === j;
+      let cls = "opt", tags = "";
+      if (st.done) {
+        if (j === item.ans) { cls += " correct"; tags += `<span class="tag right">✔ Jawaban benar</span>`; }
+        if (picked && j !== item.ans) cls += " wrong";
+        if (picked) tags += `<span class="tag mine">👧 Pilihan ${escapeHtml(NAME)}</span>`;
+      } else if (picked) cls += " picked";
+      h += `<label class="${cls}">
+        <input type="radio" name="s${n}q${k}" value="${j}" ${picked ? "checked" : ""} ${st.done ? "disabled" : ""}>
+        <span class="letter">${LETTERS[j]}.</span> <span>${safe(opt)}</span>
+        ${tags ? `<span class="tags">${tags}</span>` : ""}
+      </label>`;
+    });
+    if (st.done) {
+      const p = st.mc[k];
+      h += p === item.ans
+        ? `<div class="result ok">🎉 Benar! Hebat!</div>`
+        : `<div class="result no">😅 Belum tepat. ${p === null ? `${escapeHtml(NAME)} tidak menjawab` : `${escapeHtml(NAME)} pilih ${LETTERS[p]}`}, jawaban benar ${LETTERS[item.ans]}.</div>`;
+    } else h += `<p class="tiny">Pilih jawabanmu, nanti otomatis pindah ke soal berikutnya ✨</p>`;
+  } else {
+    const i = k - mcLen(n);
+    h += `<textarea id="es${n}" placeholder="Tulis jawabanmu di sini... 🖍️" ${st.done ? "readonly" : ""}>${escapeHtml(st.essay[i])}</textarea>
+      <div class="autosave" id="as${n}">${st.done ? "" : "Jawaban otomatis tersimpan 💾"}</div>`;
+  }
+
+  const flagged = isFlagged(n, k);
+  h += `<div class="flagzone">
+      <button class="flagbtn ${flagged ? "on" : ""}" data-act="flag">${flagged ? "🚩 Sudah ditandai (tekan untuk batal)" : "🏳️ Tandai: soal ini kurang bagus"}</button>
+      ${flagged ? `<input class="flagnote" id="fn${n}" maxlength="200" placeholder="Kenapa kurang bagus? (boleh dikosongkan)" value="${escapeHtml(st.flags[k])}">` : ""}
+    </div>
+  </div>`;
+
+  const last = k === T - 1;
+  const nextBtn = st.done
+    ? (last ? `<button class="navbtn end" data-act="result">📊 Hasil</button>` : `<button class="navbtn go" data-act="next">Lanjut ➡️</button>`)
+    : (last ? `<button class="navbtn end" data-act="finish">🏁 Selesai</button>` : `<button class="navbtn go" data-act="next">Lanjut ➡️</button>`);
+  h += `<div class="nav">
+      <button class="navbtn" data-act="prev" ${k === 0 ? "disabled" : ""}>⬅️ Sebelumnya</button>
+      ${nextBtn}
+    </div>
+    <div id="confirm${n}"></div>`;
+  document.getElementById("view" + n).innerHTML = h;
+}
+
+function renderResult(n) {
+  const st = state[n], set = SET(n);
+  const { correct, nilai } = mcScore(n);
+  let stars, pesan;
+  if (nilai >= 90) { stars = "⭐⭐⭐"; pesan = `Luar biasa, ${escapeHtml(NAME)}! Kamu juara! 🏆`; }
+  else if (nilai >= 70) { stars = "⭐⭐"; pesan = "Bagus sekali! Sedikit lagi sempurna! 🌸"; }
+  else { stars = "⭐"; pesan = "Tidak apa-apa, ayo belajar lagi bersama Mommy! 💪"; }
+
+  const wrong = set.mc.map((it, i) => i).filter(i => st.mc[i] !== set.mc[i].ans);
+  const flagKeys = Object.keys(st.flags).map(Number).sort((a, b) => a - b);
+  const markCount = Object.values(st.marks).filter(Boolean).length;
+  const waCard = () => `<div class="card wa-card">
+      <button class="btn wa" data-act="wa">📲 Kirim Hasil ke WhatsApp</button>
+      <div class="tiny">WhatsApp akan terbuka ke nomor <b>${waLabel(QUIZ.whatsapp)}</b> dengan pesan hasil yang sudah terisi. Tinggal tekan <b>Kirim</b> ✅</div>
+      <div class="tiny sent hidden" data-sent>✅ WhatsApp sudah dibuka. Jangan lupa tekan Kirim ya!</div>
+    </div>`;
+
+  let h = "";
+  if (set.mc.length) h += `<div class="score pop">
+      <div class="stars">${stars}</div>
+      <div>Nilai Pilihan Ganda ${escapeHtml(NAME)}</div>
+      <div class="big">${nilai}</div>
+      <div>Benar <b>${correct}</b> dari <b>${set.mc.length}</b> soal</div>
+      <div style="margin-top:6px;font-weight:800">${pesan}</div>
+    </div>`;
+  h += waCard();
+  if (set.mc.length) h += `<div class="card">
+      <h3 class="rt">🎯 Rekap Pilihan Ganda</h3>
+      <div class="recap">${set.mc.map((it, i) => {
+        const ok = st.mc[i] === it.ans;
+        return `<button class="rc ${ok ? "ok" : "bad"}" data-k="${i}">${i + 1} ${ok ? "✔" : "✘"}</button>`;
+      }).join("")}</div>
+      ${wrong.length
+        ? `<ul class="wronglist">${wrong.map(i => `<li>No. ${i + 1}: ${st.mc[i] === null ? "tidak dijawab" : `${escapeHtml(NAME)} pilih <b>${LETTERS[st.mc[i]]}</b>`}, jawaban benar <b>${LETTERS[set.mc[i].ans]}</b></li>`).join("")}</ul>`
+        : `<p><b>🏆 Semua benar! Hebat sekali!</b></p>`}
+      <p class="tiny">Tekan nomor soal untuk melihat soalnya lagi.</p>
+    </div>`;
+  if (set.essay.length) h += `<div class="mommy">
+      <h3>👩 Pojok Mommy: Nilai Essay</h3>
+      <button class="btn pink small" data-act="showkey" style="margin:6px auto 0">🔑 Mommy, klik untuk lihat kunci</button>
+      <div id="keyList${n}" class="hidden">
+        ${set.essay.map((e, i) => `<div class="item">
+          <b>${mcLen(n) + i + 1}. ${safe(e.q)}</b>
+          <div class="ans">👧 <b>Jawaban ${escapeHtml(NAME)}:</b> ${st.essay[i].trim() ? escapeHtml(st.essay[i].trim()) : "<i>(kosong)</i>"}</div>
+          ${e.key ? `<div class="key">🔑 <b>Kunci:</b> ${safe(e.key)}</div>` : ""}
+          <div class="check">
+            <button class="yes ${st.marks[i] === true ? "on" : ""}" data-act="mark" data-i="${i}" data-v="1">✔ Benar</button>
+            <button class="no ${st.marks[i] === false ? "on" : ""}" data-act="mark" data-i="${i}" data-v="0">✘ Perlu diperbaiki</button>
+          </div>
+        </div>`).join("")}
+        <div class="mommy-total" id="mtotal${n}">Essay benar: ${markCount} dari ${set.essay.length}</div>
+      </div>
+    </div>`;
+  h += `<div class="card">
+      <h3 class="rt">🚩 Soal yang Ditandai Kurang Bagus</h3>
+      ${flagKeys.length
+        ? `<ul class="flaglist">${flagKeys.map(k => `<li><b>No. ${k + 1}</b> (${isMC(n, k) ? "PG" : "Essay"}): ${escapeHtml(shorten(isMC(n, k) ? set.mc[k].q : set.essay[k - mcLen(n)].q, 90))}
+            ${st.flags[k] ? `<span class="note">💬 ${escapeHtml(st.flags[k])}</span>` : ""}</li>`).join("")}</ul>`
+        : `<p style="margin:0">Belum ada soal yang ditandai.</p>`}
+    </div>
+    ${waCard()}
+    <button class="btn gray" data-act="reset">🔄 Ulangi ${escapeHtml(set.name)} dari Awal</button>`;
+  document.getElementById("view" + n).innerHTML = h;
+}
+
+// ===== Aksi =====
+function scrollToView(n) {
+  const v = document.getElementById("view" + n);
+  if (v && v.getBoundingClientRect().top < 0) v.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function goTo(n, k) {
+  clearTimeout(timers[n]);
+  if (k < 0 || k >= total(n)) return;
+  state[n].idx = k; state[n].screen = "q";
+  saveState(n); renderLegend(n); renderView(n); scrollToView(n);
+}
+function pickMC(n, value) {
+  const st = state[n], k = st.idx;
+  if (st.done) return;
+  st.mc[k] = value;
+  saveState(n);
+  document.querySelectorAll(`#view${n} .opt`).forEach((l, j) => l.classList.toggle("picked", j === value));
+  renderLegend(n);
+  clearTimeout(timers[n]);
+  timers[n] = setTimeout(() => autoNext(n, k), AUTO_NEXT_MS);
+}
+function autoNext(n, k) {
+  if (state[n].idx !== k || state[n].screen !== "q") return;
+  if (k + 1 < total(n)) { goTo(n, k + 1); return; }
+  const u = unansweredList(n);
+  if (u.length) goTo(n, u[0]); else showReady(n);
+}
+function showReady(n) {
+  const box = document.getElementById("confirm" + n);
+  if (!box) return;
+  box.innerHTML = `<div class="msg ready pop">🎉 Hore! Semua soal sudah dijawab!
+      <div class="row"><button class="btn pink" data-act="force">🏁 Selesai & Lihat Nilai</button></div></div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function tryFinish(n) {
+  const u = unansweredList(n);
+  if (!u.length) { finish(n); return; }
+  if (state[n].screen !== "q") { state[n].screen = "q"; renderLegend(n); renderView(n); }
+  const box = document.getElementById("confirm" + n);
+  box.innerHTML = `<div class="msg warn pop">🙈 Ups! Soal nomor <b>${u.map(k => k + 1).join(", ")}</b> belum dijawab.
+      <div class="row">
+        <button class="btn pink small" data-act="gofirst">✏️ Kerjakan dulu</button>
+        <button class="btn white" data-act="force">Tetap selesai</button>
+      </div></div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function finish(n) {
+  clearTimeout(timers[n]);
+  state[n].done = true; state[n].screen = "result";
+  saveState(n); renderSet(n);
+  document.getElementById("set" + n).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function toggleFlag(n) {
+  const st = state[n], k = st.idx;
+  if (isFlagged(n, k)) delete st.flags[k]; else st.flags[k] = "";
+  saveState(n); clearTimeout(timers[n]); renderLegend(n); renderView(n);
+  const note = document.getElementById("fn" + n);
+  if (note) note.focus();
+}
+
+// ===== Pesan WhatsApp =====
+function buildWA(n) {
+  const st = state[n], set = SET(n);
+  const { correct, nilai } = mcScore(n);
+  const L = [];
+  L.push(`📚 *Hasil ${stripHtml(QUIZ.title)} – ${NAME}*`);
+  L.push([set.name, stripHtml(QUIZ.footer).split("·").slice(0, 2).join("·").trim()].filter(Boolean).join(" · "));
+  L.push(`🗓️ ${new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" })}`);
+  L.push(`🔗 ${location.origin}${BASE}?s=${SLUG}`);
+  L.push("");
+  if (set.mc.length) {
+    L.push(`🎯 *Pilihan Ganda:* nilai *${nilai}* (benar ${correct} dari ${set.mc.length})`);
+    const wrong = set.mc.map((it, i) => i).filter(i => st.mc[i] !== set.mc[i].ans);
+    if (wrong.length) {
+      L.push("❌ Yang belum tepat:");
+      wrong.forEach(i => L.push(`• No. ${i + 1}: ${st.mc[i] === null ? "tidak dijawab" : `pilih ${LETTERS[st.mc[i]]}`}, benar ${LETTERS[set.mc[i].ans]}`));
+    } else L.push("🏆 Semua benar!");
+    L.push("");
+  }
+  if (set.essay.length) {
+    L.push("✏️ *Essay:*");
+    set.essay.forEach((e, i) => {
+      const a = st.essay[i].trim();
+      const mark = st.marks[i] === true ? " ✔ (benar)" : st.marks[i] === false ? " ✘ (perlu diperbaiki)" : "";
+      L.push(`*${mcLen(n) + i + 1}.* ${shorten(e.q, 80)}${mark}`);
+      L.push(`👧 ${a || "(kosong)"}`);
+    });
+    if (Object.keys(st.marks).length) L.push(`Essay benar menurut Mommy: ${Object.values(st.marks).filter(Boolean).length} dari ${set.essay.length}`);
+    L.push("");
+  }
+  const flagKeys = Object.keys(st.flags).map(Number).sort((a, b) => a - b);
+  if (flagKeys.length) {
+    L.push("🚩 *Soal yang ditandai kurang bagus:*");
+    flagKeys.forEach(k => {
+      const q = isMC(n, k) ? set.mc[k].q : set.essay[k - mcLen(n)].q;
+      L.push(`• No. ${k + 1} (${isMC(n, k) ? "PG" : "Essay"}): ${shorten(q, 70)}${st.flags[k] ? `\n   💬 ${st.flags[k]}` : ""}`);
+    });
+  } else L.push("🚩 Tidak ada soal yang ditandai.");
+  return L.join("\n");
+}
+function sendWA(n) {
+  const url = `https://wa.me/${QUIZ.whatsapp}?text=${encodeURIComponent(buildWA(n))}`;
+  const w = window.open(url, "_blank");
+  if (!w) location.href = url;
+  document.querySelectorAll(`#view${n} [data-sent]`).forEach(el => el.classList.remove("hidden"));
+}
+function doReset(n, btn) {
+  if (!btn.dataset.sure) {
+    btn.dataset.sure = "1";
+    btn.textContent = "⚠️ Yakin? Tekan sekali lagi untuk menghapus semua jawaban";
+    return;
+  }
+  state[n] = freshState(n); saveState(n); renderSet(n);
+  document.getElementById("set" + n).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ===== Event (satu kali per set) =====
+function bindSet(n) {
+  const root = document.getElementById("set" + n);
+  root.addEventListener("click", e => {
+    const cell = e.target.closest("[data-k]");
+    if (cell) { goTo(n, Number(cell.dataset.k)); return; }
+    const a = e.target.closest("[data-act]");
+    if (!a) return;
+    const st = state[n];
+    switch (a.dataset.act) {
+      case "prev": goTo(n, st.idx - 1); break;
+      case "next": goTo(n, st.idx + 1); break;
+      case "finish": tryFinish(n); break;
+      case "force": finish(n); break;
+      case "gofirst": goTo(n, unansweredList(n)[0]); break;
+      case "result": st.screen = "result"; saveState(n); renderSet(n); scrollToView(n); break;
+      case "flag": toggleFlag(n); break;
+      case "wa": sendWA(n); break;
+      case "reset": doReset(n, a); break;
+      case "showkey":
+        a.classList.add("hidden");
+        document.getElementById("keyList" + n).classList.remove("hidden");
+        break;
+      case "mark": {
+        st.marks[a.dataset.i] = a.dataset.v === "1";
+        saveState(n);
+        a.parentElement.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+        a.classList.add("on");
+        document.getElementById("mtotal" + n).textContent = `Essay benar: ${Object.values(st.marks).filter(Boolean).length} dari ${SET(n).essay.length}`;
+        break;
+      }
+    }
+  });
+  root.addEventListener("change", e => {
+    if (e.target.matches('input[type="radio"]')) pickMC(n, Number(e.target.value));
+  });
+  root.addEventListener("input", e => {
+    const st = state[n];
+    if (e.target.id === "es" + n) {
+      st.essay[st.idx - mcLen(n)] = e.target.value;
+      saveState(n);
+      document.getElementById("as" + n).textContent = "💾 Tersimpan";
+      renderLegend(n);
+    } else if (e.target.id === "fn" + n) {
+      st.flags[st.idx] = e.target.value;
+      saveState(n);
+    }
+  });
+}
+
+// ===== Mulai =====
+const app = document.getElementById("app");
+
+function header(title, subtitle) {
+  return `<header>
+    <h1><span class="bounce">🌈</span> ${title} <span class="bounce">📚</span></h1>
+    ${subtitle ? `<p>${subtitle}</p>` : ""}
+  </header>`;
+}
+
+function startQuiz(quiz, slug) {
+  QUIZ = quiz; SLUG = slug; NAME = quiz.student;
+  STORE = `latihan:${slug}:${hashStr(JSON.stringify(quiz.sets))}`;
+  document.title = stripHtml(quiz.title) + " – " + NAME;
+  const many = quiz.sets.length > 1;
+  const icons = ["⭐", "🌟", "✨", "💫", "🌈", "🎈", "🍭", "🦄"];
+  app.innerHTML = header(safe(quiz.title), safe(quiz.subtitle)) +
+    (many ? `<div class="tabs">${quiz.sets.map((s, i) => `<button class="tab ${i ? "" : "active"}" data-set="${i}">${icons[i % icons.length]} ${safe(s.name)}</button>`).join("")}</div>` : "") +
+    quiz.sets.map((s, i) => `<div id="set${i}" class="${i ? "hidden" : ""}"></div>`).join("") +
+    (quiz.footer ? `<footer>${safe(quiz.footer)}</footer>` : "");
+
+  app.querySelectorAll(".tab").forEach(tab => {
+    tab.onclick = () => {
+      app.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+      quiz.sets.forEach((s, i) => document.getElementById("set" + i).classList.toggle("hidden", String(i) !== tab.dataset.set));
+    };
+  });
+  quiz.sets.forEach((s, n) => { state[n] = loadState(n); bindSet(n); renderSet(n); });
+}
+
+function showError(msg) {
+  app.innerHTML = header("Latihan Soal", "") +
+    `<div class="card center"><div class="bigicon">🙈</div><h2>Ups, set soal tidak bisa dibuka</h2><p>${escapeHtml(msg)}</p>
+     <a class="btn pink" href="${BASE}">🏠 Lihat daftar latihan</a></div>`;
+}
+
+function showPicker(list) {
+  app.innerHTML = header("Pilih Latihan", "Mau belajar apa hari ini? 😊") +
+    (list.length
+      ? list.map(it => `<a class="card pick" href="${BASE}?s=${encodeURIComponent(it.slug)}">
+          <div><b class="pt">${safe(it.title)}</b>
+          <span class="pm">${it.sets} set · ${it.mc} PG · ${it.essay} essay${it.footer ? " · " + safe(it.footer) : ""}</span></div>
+          <span class="go">Mulai ➡️</span></a>`).join("")
+      : `<div class="card center"><div class="bigicon">📭</div><p>Belum ada latihan yang diterbitkan.</p></div>`);
+}
+
+async function boot() {
+  const params = new URLSearchParams(location.search);
+  const m = location.pathname.match(/\/s\/([a-z0-9-]+)\/?$/);
+  const slug = (params.get("s") || params.get("set") || (m ? m[1] : "")).toLowerCase();
+
+  if (slug) {
+    if (!/^[a-z0-9-]{1,60}$/.test(slug)) { showError("Alamat set soal tidak valid."); return; }
+    try {
+      const res = await fetch(`${BASE}sets/${slug}.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status === 404 ? "Set soal ini tidak ditemukan atau sudah dihapus." : "Server sedang bermasalah (" + res.status + ").");
+      startQuiz(normalizeQuiz(await res.json()), slug);
+    } catch (e) { showError(e.message || "Gagal memuat set soal."); }
+    return;
+  }
+  try {
+    const res = await fetch(`${BASE}sets/index.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error();
+    const list = await res.json();
+    showPicker(list);
+  } catch (e) {
+    showPicker([]);
+  }
+}
+boot();
+</script>
+</body>
+</html>
